@@ -459,41 +459,51 @@ const Footer = styled.footer`
 const WORK = [
   {
     role: 'Data Engineer',
-    company: 'IU Luddy Autonomous Racing Team',
+    company: 'Walmart Global Tech',
+    location: 'Remote — Sunnyvale, CA',
+    period: 'Nov 2026 — Present',
+    bullets: [
+      'Engineered caching logic to eliminate redundant Azure DB metadata lookups per DAG in the registry, cutting DAG parsing latency by 87%.',
+      'Built Kafka streaming and batch ingestion pipelines linking seller campaigns with creators across Walmart.com and offsite channels (Instagram, TikTok, Facebook), storing metadata in Azure DB, raw events in Hive, and transformed data in OpenSearch.',
+      'Orchestrated PySpark jobs on GCP Dataproc via containerized Airflow DAGs (Docker on Rancher Desktop), stabilizing Prod workflows with automated CI/CD deployments while monitoring commission, billing, and returns APIs across East and West regions via Grafana.',
+    ],
+    tags: ['Airflow', 'Kafka', 'PySpark', 'GCP Dataproc', 'Azure DB', 'Hive', 'OpenSearch', 'Docker', 'Grafana'],
+  },
+  {
+    role: 'Data Engineer',
+    company: 'Project 990',
+    location: 'Remote — Washington, DC',
+    period: 'Apr 2025 — Oct 2026',
+    bullets: [
+      'Goal: Built an explainable, robust recommendation engine to assist clients in identifying potential funders — driving a 17% lift in grantee response rates and securing funding from 36 listed foundation profiles portfolio-wide.',
+      'Crafted ETL scripts using PySpark on Databricks to clean and prep 17M raw IRS grant records, modeling curated data into a denormalized star schema on Amazon Redshift.',
+      'Fine-tuned a HistGradientBoosting model and reranked on engineered factors (category, geography, scale, fit) to achieve Precision@10 of 30%; monitored training with Weights & Biases and explained results using SHAP.',
+    ],
+    tags: ['PySpark', 'Databricks', 'Amazon Redshift', 'HistGradientBoosting', 'Weights & Biases', 'SHAP'],
+  },
+  {
+    role: 'Data Architect',
+    company: 'Luddy Autonomous Racing (Indy Autonomous Challenge)',
     location: 'Indianapolis, IN',
     period: 'Oct 2025 — May 2026',
     bullets: [
-      'Shipped low-latency (<100 ms) trackside dashboards used live by race managers to optimize pit-stop mechanical adjustments.',
-      'Built fault-tolerant, widget-based UI with drag-and-drop field pivots across sensor and video streams.',
-      'Enabled on-the-fly creation of trend, temporal, and tracking visuals for split-second race-day calls.',
+      'Goal: Built a streaming ETL pipeline and low-latency racing dashboard for the crew to visualize Dallara AV-24 car metrics — enabling diagnosis of 13 hardware issues on the fly and helping set a record lap time.',
+      'Designed a ROS2 node ingesting sensor readings (LIDAR, radar) at 60 Hz and streamed serialized JSON data to AWS IoT via MQTT.',
+      'Defined an AWS IoT rule pushing 3,000 messages/s to a Kinesis shard feeding the live dashboard; monitored infrastructure via Grafana.',
     ],
-    tags: ['Python', 'ROS2', 'UDP', 'Real-time systems'],
+    tags: ['ROS2', 'MQTT', 'AWS IoT', 'Kinesis', 'Grafana', 'Real-time systems'],
   },
   {
-    role: 'Data Scientist',
-    company: 'Project 990',
-    location: 'Remote — Washington, DC',
-    period: 'Apr 2025 — Present',
-    bullets: [
-      'Built OCR + ML pipeline reading 990-PF tax forms; converted structured fields to embeddings for claim prediction and similarity scoring.',
-      'Led a clustering model matching nonprofits to likely grantors — engineered features for grant lag, geo distance, category match, and behavior volatility.',
-      'Refactored grant pipelines handling 10M+ records; hardened against evolving API schemas with masked-field and missing-value imputation.',
-      'Scraped 200K foundations → 120K verified leads via Google Maps → Mistral-filtered website resolution → Wikipedia / social fallback.',
-    ],
-    tags: ['Python', 'ML', 'Alteryx', 'Selenium', 'Mistral'],
-  },
-  {
-    role: 'Research Assistant — Amazon Research Award 2025',
+    role: 'AI Research — Amazon Research Award',
     company: 'Indiana University Bloomington',
-    location: 'Neuro-Spatial Analytics in VR',
+    location: 'Bloomington, IN',
     period: 'May 2025 — Jul 2026',
     bullets: [
-      'Built end-to-end pipeline correlating EEG, speech, and visual data from VR walkthroughs — helps architects tune spaces for human movement.',
-      'Fine-tuned ViT-Base for room classification on AWS Trainium SageMaker; boosted accuracy via KNN spatial-proximity smoothing.',
-      'Generated trajectory paths, spatial heatmaps, and mood-over-time overlays (MNE + seaborn) for interpretable design feedback.',
-      'Work published in peer-reviewed journal; presented at conference in Germany.',
+      'Goal: Built an end-to-end multimodal research pipeline (VR footage, speech, EEG brain activity) to track spatial navigation in layouts — published work giving architects clear analytics on preferences, paths, and space utilization.',
+      'Automated data cleaning and labeling workflows on 200 videos using OpenCV and Python for deidentification of research trial data.',
+      'Fine-tuned a Vision Transformer on AWS SageMaker Trainium (trn1.2xlarge) using PyTorch Neuron for room classification (F1: 0.93).',
     ],
-    tags: ['PyTorch', 'ViT', 'AWS Trainium', 'SageMaker', 'MNE', 'Unreal'],
+    tags: ['PyTorch Neuron', 'Vision Transformer', 'AWS SageMaker', 'Trainium', 'OpenCV', 'Python'],
   },
   {
     role: 'Data Engineer — ergOS (EV Fleet Management)',
@@ -514,32 +524,36 @@ const WORK = [
     location: 'Bengaluru, India',
     period: 'Jun 2023 — Mar 2024',
     bullets: [
-      'Migrated MongoDB → GCP → AWS; built Bronze/Silver/Gold S3 data lake with PySpark on EMR + Glue catalogs.',
-      'Partitioned BigQuery tables during transition — cut dashboard query latency and storage cost.',
-      'Built lead-gen scraper across 3 verified sources (rotating proxies, Scrapy, Selenium + BS4) → 80K qualified leads with WhatsApp validity checks.',
-      'Cut CAC dramatically — saved 60K USD annually. Pipeline still in production.',
-      'Streamlined financial pipeline linking Razorpay + Mixpanel + Zoho for fault-tolerant revenue reporting.',
+      'Goal: Migrated data infrastructure from GCP to AWS and architected team-specific pipelines for Marketing, Finance, and Product — moving 6 production pipelines to AWS and reducing infra costs by 12%.',
+      'Ran a POC comparing GCP BigQuery and AWS S3 with Redshift across latency, resource utilization, and monthly OPEX per pipeline; identified a 12% cost reduction on AWS and led the migration.',
+      'Re-architected pipelines into a partitioned Medallion architecture (Bronze, Silver, Gold), executed historical backfills via AWS DataSync, and provisioned infrastructure using Terraform.',
+      'Analyzed KPI metrics on Athena using SQL window functions and built Power BI dashboards with DAX queries.',
     ],
-    tags: ['PySpark', 'AWS EMR', 'BigQuery', 'MongoDB', 'Scrapy'],
+    tags: ['GCP BigQuery', 'AWS S3', 'Redshift', 'Athena', 'DataSync', 'Terraform', 'Power BI', 'DAX'],
   },
   {
-    role: 'Machine Learning Engineer',
+    role: 'Data Engineer',
     company: 'MavenAI Technologies',
-    location: 'Remote — Dubai, UAE',
+    location: 'Remote — Bengaluru, India',
     period: 'Sept 2021 — Apr 2022',
     bullets: [
-      'Trained vehicle damage assessment model on labeled body-part / damage-severity annotations; shipped to consumer app for insurance-claim estimation.',
-      'Built 3D vehicle reconstruction from multi-perspective imagery using NeRF + CUDA optimization — enabled 360° customer interaction.',
-      'Prototyped guitar-tattoo style transfer via XGANs → neural style transfer for pre-purchase visualization.',
+      'Goal: Built an end-to-end ETL pipeline to automatically compute repair estimates from damaged vehicle photos — delivering itemized breakdowns within 30 minutes of upload.',
+      'Ran containerized object detection (YOLOv6 + ResNet) on Airflow DAGs to extract damages and severity scores from vehicle images.',
+      'Transformed and stored inference outputs in a Snowflake data warehouse; used SQL window functions to map itemized damage breakdowns against cost catalogs with automated data quality checks flagging low-confidence predictions for human review.',
     ],
-    tags: ['PyTorch', 'NeRF', 'CUDA', 'Neural Style Transfer'],
+    tags: ['Airflow', 'YOLOv6', 'ResNet', 'Docker', 'Snowflake', 'SQL'],
   },
 ];
 
 const PROJECTS = [
   {
+    name: 'SwiftRoute — Local-First Voice Agent for Parcel Delivery',
+    desc: 'Fully local, open-source voice agent (Whisper, Smart Turn, Kokoro, Silero, Qwen 2.5 via Ollama) for real-time parcel tracking, rescheduling, and claims over browser or phone (Twilio/Telnyx). Built deterministic safety guards, Luhn mod-34 tracking-ID recovery (98.1% first-try accuracy at 3% ASR error in ~3.5 ms, 0 wrong-parcel actions across 4,500 simulated calls), a multi-agent call team (boosting 3B eval pass rate from 17/30 to 26/30), a live call inspector, and an MCP server.',
+    url: 'https://github.com/anmolmunnolli/SwiftRoute',
+  },
+  {
     name: 'AI-powered pantry management system - recommendation engine',
-    desc: 'Reduced household food waste and improved meal planning efficiency by building an AI-powered pantry management system that used TiDB vector search for recipe recommendations, automated ingredient deduction after cooking, and LLM-based multi-agent workflows to parse unstructured recipes, normalize units and match pantry inventory Topics',
+    desc: 'Reduced household food waste and improved meal planning efficiency by building an AI-powered pantry management system that used TiDB vector search for recipe recommendations, automated ingredient deduction after cooking, and LLM-based multi-agent workflows to parse unstructured recipes, normalize units and match pantry inventory.',
     url: 'https://github.com/anmolmunnolli/tidb_hack',
   },
   {
@@ -570,11 +584,52 @@ const PROJECTS = [
 ];
 
 const SKILLS = {
-  Languages: ['Python', 'SQL', 'Bash', 'JavaScript'],
-  'Data & ML': ['PySpark', 'pandas', 'PyTorch', 'HuggingFace', 'scikit-learn', 'MNE'],
-  Infrastructure: ['AWS (S3, EMR, Glue, SageMaker, Trainium)', 'GCP (BigQuery, GCS)', 'Docker', 'Airflow'],
-  Storage: ['Snowflake', 'MongoDB', 'Redis', 'Parquet', 'Protobuf'],
-  'Frontend & Viz': ['Streamlit', 'Power BI', 'Tableau', 'React'],
+  Languages: ['Python', 'SQL', 'PySpark', 'Scala', 'Bash', 'JavaScript'],
+  'Data & ML': [
+    'Apache Spark',
+    'dbt',
+    'PyTorch',
+    'Hugging Face',
+    'scikit-learn',
+    'Transformers',
+    'LLM / RAG / MCP',
+    'Agentic AI',
+    'SHAP',
+    'Weights & Biases',
+    'A/B Testing',
+  ],
+  Infrastructure: [
+    'AWS (S3, EMR, Glue, Redshift, Athena, Kinesis, Lambda, SageMaker)',
+    'GCP (BigQuery, Dataproc)',
+    'Azure (ADF, Synapse)',
+    'Airflow',
+    'Docker',
+    'Kubernetes',
+    'CI/CD',
+    'Git',
+    'Linux',
+  ],
+  Storage: [
+    'Databricks',
+    'Snowflake',
+    'OpenSearch',
+    'Apache Iceberg',
+    'Hive',
+    'Hadoop',
+    'PostgreSQL',
+    'MongoDB',
+    'Redis',
+    'Parquet',
+    'Protobuf',
+  ],
+  'Frontend & Viz': [
+    'Grafana',
+    'Power BI',
+    'Microsoft Power Platform',
+    'Streamlit',
+    'Tableau',
+    'React',
+  ],
 };
 
 const CONTACT = [
@@ -642,15 +697,15 @@ function AboutTab() {
     <>
       <Hero>
         <HeroText>
-          <Eyebrow>Data Engineer · ML · Denver, CO</Eyebrow>
+          <Eyebrow>Data Engineer · ML · Sunnyvale, CA</Eyebrow>
           <Title>I build data systems and AI solutions that turn signal into decisions.</Title>
           <Tagline>
-            Three years across EV telemetry, construction tech, Finance, and now motorsport.
+            Five years across Retail, EV telemetry, construction tech, Finance, and motorsport.
             M.S. Data Science, IU Bloomington. Looking for full-time Data, Analytics or Machine learning roles.
           </Tagline>
           <CTARow>
             <PrimaryBtn
-              href="https://drive.google.com/file/d/1lQW8fOOoyh1v4MORSJjcWvuU5O9lHgbA/view?usp=sharing"
+              href="https://drive.google.com/file/d/1I1qRx3aIxAG_3ssFy19O53L7b7NilIK0/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -681,13 +736,15 @@ function AboutTab() {
           <SectionTitle>What I care about</SectionTitle>
         </SectionHead>
         <Prose>
-          Pipelines that survive schema drift. Dashboards that hold up when someone needs an answer in seconds.
-          ML that connects to a real decision on the other end. I like being the person who owns a system end-to-end 
+          Pipelines that stay fast at scale. Dashboards and APIs that hold up when someone needs an answer in seconds.
+          ML that connects to a real decision on the other end. I like being the person who owns a system end-to-end —
           from ingest to the moment a stakeholder acts on it.
         </Prose>
         <Prose>
-          Recently: trackside telemetry for IU's autonomous racing team, grant-matching ML for nonprofits at Project 990,
-          and neuro-spatial VR research on AWS Trainium (Amazon Research Award 2025).
+          Currently: Data Engineer at Walmart Global Tech, running Airflow-as-a-Service, Kafka/batch pipelines, and
+          multi-region APIs for the Social Content Data Platform. Recently: built SwiftRoute (a local-first voice agent
+          with deterministic safety guards), trackside telemetry for IU&apos;s autonomous racing team, grant-matching ML at
+          Project 990, and neuro-spatial VR research on AWS Trainium (Amazon Research Award 2025).
         </Prose>
       </Section>
 
@@ -789,6 +846,15 @@ function ResearchTab() {
         Interactive dashboards built with MNE and seaborn. Work published in a peer-reviewed journal;
         presented at conference in Germany.
       </ProseMuted>
+      <CTARow style={{ marginTop: '1.5rem' }}>
+        <PrimaryBtn
+          href="https://papers.cumincad.org/cgi-bin/works/paper/ecaade2026_343"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read Published Paper
+        </PrimaryBtn>
+      </CTARow>
       <TagRow style={{ marginTop: '1.5rem' }}>
         {['PyTorch', 'ViT-Base', 'AWS Trainium', 'SageMaker', 'MNE', 'Unreal Engine', 'KNN'].map(t => (
           <Tag key={t}>{t}</Tag>
